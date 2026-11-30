@@ -129,55 +129,6 @@ export const photos = {
     unsplash("1520390138845-fd2d229dd553"),
   ),
 
-  projectBrandDesk: photo(
-    "project-brand-desk",
-    LARGE,
-    1920,
-    1281,
-    "A designer's desk seen from above, with a monitor, sketches and stationery",
-    unsplash("1541462608143-67571c6738dd"),
-  ),
-  projectVideoPoster: photo(
-    "project-video-poster",
-    [640, 960],
-    960,
-    540,
-    "A photographer directing a model in a pink studio",
-    mixkit(41625),
-  ),
-  projectEditorialPress: photo(
-    "project-editorial-press",
-    LARGE,
-    1920,
-    1282,
-    "Printed pages running through a printing press",
-    unsplash("1503694978374-8a2fa686963a"),
-  ),
-  projectSocialCreators: photo(
-    "project-social-creators",
-    MEDIUM,
-    1280,
-    720,
-    "Two creators filming themselves with a smartphone gimbal on a rooftop at sunset",
-    mixkit(34479),
-  ),
-  projectAudioPoster: photo(
-    "project-audio-poster",
-    [640, 960],
-    960,
-    540,
-    "A podcast host speaking into a studio microphone",
-    mixkit(2951),
-  ),
-  projectGrowthLaptop: photo(
-    "project-growth-laptop",
-    LARGE,
-    1920,
-    1368,
-    "A laptop on a desk displaying marketing analytics charts",
-    unsplash("1460925895917-afdab827c52f"),
-  ),
-
   finaleSoundEngineer: photo(
     "finale-sound-engineer",
     LARGE,
@@ -203,14 +154,4 @@ export type Video = { src: string; poster: Photo; label: string };
 export const videos = {
   /** ~23 s silent montage: photo studio, podcast, edit suite, creator, camera, DJ desk, monitors. */
   heroShowreel: { src: "/media/video/hero-showreel.mp4", poster: photos.heroPoster, label: "Creative production montage" },
-  projectVideoCampaign: {
-    src: "/media/video/project-video-campaign.mp4",
-    poster: photos.projectVideoPoster,
-    label: "Video preview: behind the scenes of a studio photo and film shoot",
-  },
-  projectAudioSession: {
-    src: "/media/video/project-audio-session.mp4",
-    poster: photos.projectAudioPoster,
-    label: "Video preview: a podcast recording session in a studio",
-  },
 } as const satisfies Record<string, Video>;

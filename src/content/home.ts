@@ -157,9 +157,8 @@ export const approach = {
 } as const;
 
 /**
- * "Selected creative work". These are self-initiated concept projects that
- * illustrate capabilities, not client commissions: no client names, results
- * or testimonials. Replace with genuine portfolio work when available.
+ * "Selected creative work": copy for the homepage section. The projects
+ * themselves live in content/portfolio.ts (featured: true).
  */
 export const featuredWork = {
   eyebrow: "Selected Creative Work",
@@ -168,55 +167,17 @@ export const featuredWork = {
     "Explore a selection of creative concepts and digital experiences that demonstrate what is possible when creative thinking, intelligent technology and strategic execution come together.",
     "From compelling visual identities to engaging multimedia content and digital campaigns, every project represents an opportunity to turn an idea into something meaningful.",
   ],
-  conceptLabel: "Concept Project",
   conceptNote:
-    "The projects shown are self-initiated creative concepts by Mota Content Media. They illustrate our capabilities and are not client commissions.",
-  cue: "Explore Project",
-  projects: [
-    {
-      slug: "brand-identity",
-      category: "Graphic Design & Branding",
-      title: "Building a Distinctive Brand Identity",
-      description:
-        "A conceptual branding project exploring visual identity, colour systems, typography and brand applications for a modern business.",
-    },
-    {
-      slug: "video-campaign",
-      category: "Video Production",
-      title: "A Story Worth Watching",
-      description:
-        "A conceptual promotional video campaign demonstrating visual storytelling, motion graphics and engaging digital video content.",
-    },
-    {
-      slug: "editorial-content",
-      category: "Content Writing",
-      title: "Ideas That Inform and Inspire",
-      description:
-        "A conceptual editorial project showcasing professional writing, content structure, visual presentation and audience-focused storytelling.",
-    },
-    {
-      slug: "social-media-campaign",
-      category: "Social Media Marketing",
-      title: "Creating a Stronger Social Presence",
-      description:
-        "A conceptual social media campaign demonstrating creative direction, content planning, visual consistency and platform-specific content.",
-    },
-    {
-      slug: "audio-production",
-      category: "Audio Production",
-      title: "Sound That Makes an Impression",
-      description:
-        "A conceptual audio production project demonstrating voice recording, sound design, audio editing and professional presentation.",
-    },
-    {
-      slug: "digital-marketing",
-      category: "Digital Marketing",
-      title: "A Connected Digital Growth Strategy",
-      description:
-        "A conceptual digital marketing project demonstrating how search visibility, content, paid media and conversion-focused experiences can work together.",
-    },
-  ],
+    "Presentations are reconstructed from work Mota Content Media delivered, or illustrative while project details are confirmed. Brand names do not imply endorsement.",
   cta: { label: "Explore Our Portfolio", href: "/work/" },
+} as const;
+
+/** "Brands we've worked with": the client showcase (copy approved in 14E). */
+export const clientShowcase = {
+  eyebrow: "Our Clients",
+  heading: { lead: "Brands We\u2019ve", accent: "Worked With" },
+  body: "From growing businesses to established brands, we\u2019ve collaborated across industries to create meaningful content, compelling creative assets and digital experiences.",
+  link: { label: "Explore Our Portfolio", href: "/work/" },
 } as const;
 
 /** "Who we work with": audience types served, not named clients. */

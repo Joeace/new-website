@@ -1,35 +1,33 @@
 import { Info } from "lucide-react";
 import type { CSSProperties } from "react";
-import { ProjectCard } from "@/components/cards/ProjectCard";
+import { ProjectTile } from "@/components/portfolio/ProjectTile";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Accent, Eyebrow, Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { featuredWork } from "@/content/home";
-import { projectVisuals } from "./projects/ProjectVisuals";
+import { projects } from "@/content/portfolio";
 
 /*
- * Art-directed grid (12 columns on desktop):
- *   row 1  brand identity (feature, 8)  | video campaign (4, tall)
- *   row 2  editorial (4) | social (4) | audio (4)
- *   row 3  digital marketing (feature, split: artwork 8 + text 4)
- * Tablet: features span both columns, supporting projects pair up.
- * Phone: one column, every artwork at 4:3.
+ * Rhythm (12 columns on desktop):
+ *   row 1  feature (8) | tall (4)
+ *   row 2  three equal (4 + 4 + 4)
+ * Tablet: features span both columns; phone: one column.
  */
-const placement: Record<string, { card: string; media: string; layout?: "split" }> = {
-  "brand-identity": { card: "md:col-span-2 lg:col-span-8", media: "aspect-[4/3] md:aspect-[16/9] lg:aspect-[16/10]" },
-  "video-campaign": { card: "md:col-span-2 lg:col-span-4", media: "aspect-[4/3] md:aspect-[16/9] lg:aspect-[4/5]" },
-  "editorial-content": { card: "lg:col-span-4", media: "aspect-[4/3]" },
-  "social-media-campaign": { card: "lg:col-span-4", media: "aspect-[4/3]" },
-  "audio-production": { card: "md:col-span-2 lg:col-span-4", media: "aspect-[4/3] md:aspect-[16/9] lg:aspect-[4/3]" },
-  "digital-marketing": { card: "md:col-span-2 lg:col-span-12", media: "aspect-[4/3] md:aspect-[16/9]", layout: "split" },
-};
+const rhythm = [
+  { span: "md:col-span-2 lg:col-span-8", media: "aspect-[4/3] md:aspect-[16/9] lg:aspect-[16/10]", sizes: "(min-width: 1024px) 64vw, 100vw" },
+  { span: "md:col-span-2 lg:col-span-4", media: "aspect-[4/3] md:aspect-[16/9] lg:aspect-[4/5]", sizes: "(min-width: 1024px) 34vw, 100vw" },
+  { span: "lg:col-span-4", media: "aspect-[4/3]", sizes: "(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 100vw" },
+  { span: "lg:col-span-4", media: "aspect-[4/3]", sizes: "(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 100vw" },
+  { span: "md:col-span-2 lg:col-span-4", media: "aspect-[4/3] md:aspect-[16/9] lg:aspect-[4/3]", sizes: "(min-width: 1024px) 34vw, 100vw" },
+];
+
+const featured = projects.filter((project) => project.featured).slice(0, rhythm.length);
 
 /**
- * "Selected creative work": six concept projects across the disciplines, on
- * the night blue band. Every project has finished visuals: photography or a
- * click-to-play video preview, layered with a deliverable mockup. All are
- * labelled "Concept Project", with a disclosure above the grid.
+ * "Selected creative work": featured client projects from the portfolio, on
+ * the night blue band. Each is labelled as a reconstructed or illustrative
+ * presentation, with a disclosure above the grid.
  */
 export function HomeFeaturedWork() {
   return (
@@ -62,27 +60,15 @@ export function HomeFeaturedWork() {
 
         {/* Projects */}
         <ul className="mt-stack-lg grid gap-x-layout gap-y-section-sm md:grid-cols-2 md:gap-y-stack-lg lg:grid-cols-12 lg:gap-y-section-sm">
-          {featuredWork.projects.map((project, index) => {
-            const place = placement[project.slug];
+          {featured.map((project, index) => {
+            const slot = rhythm[index];
             return (
               <li
                 key={project.slug}
-                className={`scroll-reveal ${place.card}`}
+                className={`scroll-reveal ${slot.span}`}
                 style={{ "--reveal-offset": `${((index % 3) * 4) * 8}px` } as CSSProperties}
               >
-                <ProjectCard
-                  artwork={projectVisuals[project.slug]}
-                  tone="inverse"
-                  interactiveMedia={project.slug === "video-campaign" || project.slug === "audio-production"}
-                  category={project.category}
-                  title={project.title}
-                  description={project.description}
-                  href={`${featuredWork.cta.href}#${project.slug}`}
-                  cue={featuredWork.cue}
-                  badge={featuredWork.conceptLabel}
-                  layout={place.layout}
-                  mediaClassName={place.media}
-                />
+                <ProjectTile project={project} tone="dark" mediaClassName={slot.media} sizes={slot.sizes} />
               </li>
             );
           })}

@@ -1,5 +1,6 @@
 import { HomeAbout } from "@/components/home/HomeAbout";
 import { HomeApproach } from "@/components/home/HomeApproach";
+import { HomeClients } from "@/components/home/HomeClients";
 import { HomeAudiences } from "@/components/home/HomeAudiences";
 import { HomeFeaturedWork } from "@/components/home/HomeFeaturedWork";
 import { HomeFinale } from "@/components/home/HomeFinale";
@@ -17,6 +18,7 @@ export default function HomePage() {
       <HomeWhyChoose />
       <HomeApproach />
       <HomeFeaturedWork />
+      <HomeClients />
       <HomeAudiences />
       <HomeTrust />
       <HomeFinale />

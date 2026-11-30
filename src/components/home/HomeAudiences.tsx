@@ -14,7 +14,7 @@ import { MediaTexture } from "@/components/media/MediaTexture";
  */
 export function HomeAudiences() {
   return (
-    <Section id="who-we-work-with" aria-labelledby="audiences-heading" spacing="sm">
+    <Section id="who-we-work-with" aria-labelledby="audiences-heading" tone="ice" spacing="sm">
       <MediaTexture src={textures.books} opacity={0.06} className="inset-y-0 right-0 w-full [mask-image:linear-gradient(90deg,transparent,#000_60%)] lg:w-2/3" />
       <Container className="grid gap-y-stack-lg lg:grid-cols-12 lg:items-center lg:gap-x-8">
         <div className="scroll-reveal lg:col-span-5">

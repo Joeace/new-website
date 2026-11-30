@@ -59,13 +59,16 @@ src/
     navigation/         Header, DesktopNavigation, ServicesMegaMenu, MobileNavigation,
                         NavigationLink, Logo
     sections/           PageIntro (shared inner-page opening)
-    home/               HomeHero, hero/HeroVideo, HomeAbout, HomeServices, HomeWhyChoose, HomeApproach, HomeFeaturedWork, projects/ProjectVisuals, HomeAudiences, HomeTrust, HomeFinale
-    media/              Photo (responsive WebP), MediaTexture (background photography), VideoPreview (click to play)
+    home/               HomeHero, hero/HeroVideo, HomeAbout, HomeServices, HomeWhyChoose, HomeApproach, HomeFeaturedWork, HomeClients, HomeAudiences, HomeTrust, HomeFinale
+    media/              Photo (responsive WebP), MediaTexture (background photography)
+    clients/            ClientLogo (official logo or typographic wordmark)
+    portfolio/          ProjectTile, ProjectCover, PortfolioGrid (filters), ProjectShowcase (per-project presentations)
     ui/                 Heading, Accent, Eyebrow, Text, Button, Card, Chip, Container,
                         Section, SectionHeading, Grid, Divider, MediaFrame, IconFrame
-    cards/              Service, Project, Feature, Portfolio, Testimonial, Industry, Article
+    cards/              Service, Feature, Portfolio, Testimonial, Industry, Article
     motion/             MotionProvider, Reveal
-  content/              Typed site content: site.ts, navigation.ts, services.ts, home.ts, media.ts (photo, texture and video registry)
+  content/              Typed site content: site.ts, navigation.ts, services.ts, home.ts, media.ts (photo, texture and video registry),
+                        clients.ts (12 client brands with logo verification), portfolio.ts (projects, categories), work.ts
   lib/                  Fonts, motion tokens for JS, utilities
 public/
   brand/                mcm-logo-source.png (original, unaltered) and mcm-logo.webp (web copy)
@@ -169,6 +172,8 @@ Always use the full brand name, Mota Content Media; never shorten it to "Mota".
 
 Testimonials (Trust & Partnership section) are supplied and approved by Mota Content Media: keep the clients' wording, attribute by organisation only unless a named person has agreed, and show no more than two on the homepage.
 
-The six homepage projects are self-initiated concepts, labelled "Concept Project" with a visible disclosure. Replace them with genuine, approved client work when available; never add client names, results or feedback to concept entries.
+Client brands (`content/clients.ts`): show an official logo only when copied unaltered from the brand's own website, and record its source; otherwise show the exact name as a typographic wordmark. List a website or industry only when verified. Never imply endorsement.
+
+Portfolio (`content/portfolio.ts`, `/work/`): every project is labelled either a "Reconstructed presentation" (known work, reconstructed visuals) or an "Illustrative presentation" (details being confirmed). `knownWork` lists only deliverables confirmed by Mota Content Media. Never add results, metrics, rankings, revenue, awards or endorsements. Replace mockups with original files as they are supplied.
 
 Never add invented testimonials, statistics, clients, awards or credentials, and never ship UI that looks functional but does nothing.

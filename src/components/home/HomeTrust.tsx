@@ -19,7 +19,7 @@ const icons: LucideIcon[] = [Ear, Users, Target];
  */
 export function HomeTrust() {
   return (
-    <Section id="trust" aria-labelledby="trust-heading" tone="ice" spacing="sm">
+    <Section id="trust" aria-labelledby="trust-heading" spacing="sm">
       <MediaTexture src={textures.microphone} opacity={0.08} className="inset-y-0 left-0 w-full [mask-image:linear-gradient(90deg,#000,transparent_70%)] lg:w-1/2" />
       <Container className="grid gap-y-stack-lg lg:grid-cols-12 lg:items-center lg:gap-x-8">
         <div className="scroll-reveal lg:col-span-5">
