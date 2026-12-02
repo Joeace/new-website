@@ -44,7 +44,7 @@ export type SocialPlatform = "LinkedIn" | "Instagram" | "Facebook" | "X" | "TikT
 /**
  * Global footer content. Services are listed from content/services.ts and
  * contact details from content/site.ts.
- * Social profiles and the phone number and location (content/site.ts) are
+ * Contact details (content/site.ts) are official. Social profiles below are
  * PLACEHOLDERS until the real details are supplied.
  * Legal pages exist as "in development" notices until the documents are written.
  */

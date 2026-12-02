@@ -22,8 +22,8 @@ const headingClass = "text-label text-white uppercase";
  * Global footer, rendered once in the root layout.
  * Night blue background, white headings, silver secondary text, gold accents.
  * The supplied logo sits on a white nameplate so it appears exactly as
- * provided. Phone, location and social profiles are PLACEHOLDERS (see
- * content/site.ts and content/navigation.ts) until the real details exist.
+ * provided. Contact details come from content/site.ts (official); social
+ * profiles in content/navigation.ts are still PLACEHOLDERS.
  */
 export function Footer() {
   const { social } = footer;
@@ -96,13 +96,13 @@ export function Footer() {
             <ul aria-labelledby="footer-contact" className="mt-stack-sm flex flex-col gap-2.5">
               <li>
                 <a
-                  href={`mailto:${site.contact.email}`}
+                  href={site.contact.emailHref}
                   className="group/mail inline-flex items-center gap-2.5 rounded-xs text-body-sm text-silver transition-colors duration-(--duration-fast) hover:text-white"
                 >
                   <span className="grid size-8 shrink-0 place-items-center rounded-pill bg-white/10 text-white ring-1 ring-white/15 transition-colors duration-(--duration-base) group-hover/mail:bg-electric">
                     <Mail aria-hidden="true" className="size-4" strokeWidth={2} />
                   </span>
-                  <span className="min-w-0 [overflow-wrap:anywhere]">
+                  <span className="min-w-0 underline decoration-white/30 underline-offset-4 [overflow-wrap:anywhere] group-hover/mail:decoration-gold">
                     <span className="sr-only">{footer.contact.emailLabel}: </span>
                     {site.contact.email}
                   </span>
@@ -116,7 +116,7 @@ export function Footer() {
                   <span className="grid size-8 shrink-0 place-items-center rounded-pill bg-white/10 text-white ring-1 ring-white/15 transition-colors duration-(--duration-base) group-hover/phone:bg-electric">
                     <Phone aria-hidden="true" className="size-4" strokeWidth={2} />
                   </span>
-                  <span>
+                  <span className="underline decoration-white/30 underline-offset-4 group-hover/phone:decoration-gold">
                     <span className="sr-only">Telephone: </span>
                     {site.contact.phone.display}
                   </span>

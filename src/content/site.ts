@@ -10,13 +10,18 @@ export const site = {
   description:
     "Mota Content Media is a creative technology and digital marketing agency offering bespoke content creation, multimedia production, graphic design, social media management, advertising and digital marketing.",
   locale: "en_GB",
+  /*
+   * Official contact details (supplied by Mota Content Media, Prompt 15).
+   * The single source for every email, telephone and location shown on the
+   * site, in metadata and in structured data. No street address has been
+   * provided, so none is shown.
+   */
   contact: {
-    /* Verified: supplied by Mota Content Media. */
-    email: "motacontentmedia@gmail.com",
-    /* PLACEHOLDER: replace with the real number. 020 7946 0xxx is reserved by
-       Ofcom for fiction, so this cannot connect to anyone. */
-    phone: { display: "020 7946 0123", href: "tel:+442079460123" },
-    /* PLACEHOLDER: replace with the real business location. */
-    location: "London, United Kingdom",
+    email: "info@motacontentmedia.com",
+    emailHref: "mailto:info@motacontentmedia.com",
+    phone: { display: "+2348108072062", href: "tel:+2348108072062" },
+    location: "Abuja, Nigeria",
+    locality: "Abuja",
+    country: "NG",
   },
 } as const;
