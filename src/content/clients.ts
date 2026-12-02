@@ -30,6 +30,8 @@ export type ClientLogo =
       height: number;
       /** Background the brand itself presents the logo on (keeps original colours). */
       background?: string;
+      /** Square or circular marks are shown taller than wordmark logos. */
+      shape?: "wide" | "square";
       /** Where the file was copied from. */
       source: string;
     }
@@ -54,19 +56,38 @@ export const clients: readonly Client[] = [
   {
     slug: "hurcann",
     name: "Hurcann",
-    logo: { kind: "wordmark" },
-    identity: "unverified",
-    note: "No public record found under this exact name (similar names such as Hypercann and Ayurcann are unrelated). Confirm website and logo with the client.",
+    logo: {
+      kind: "image",
+      src: "/media/clients/hurcann-logo.png",
+      width: 900,
+      height: 128,
+      source: "https://hurcann.com/ (Hurcann_Finals-03.png from the site header; transparent margin trimmed only)",
+    },
+    identity: "verified",
+    website: "https://hurcann.com/",
+    industry: "Hemp and cannabis products marketplace (B2B and direct to consumer)",
+    industrySource: "official website",
+    note: "Official site describes a B2B and direct-to-consumer eCommerce platform for hemp-derived products. Its blog ('OMG Herb', hurcann.com/blogs/omgherb) matches the blog content work.",
   },
+
   {
-    slug: "painthome",
-    name: "PAINTHome",
-    logo: { kind: "wordmark" },
-    identity: "unverified",
-    industry: "Paint and home décor",
-    industrySource: "Mota Content Media",
-    note: "No public website found. The paint colours (Caliente, Blacktop, Buttered Yam, October Mist, November Skies) were supplied by Mota Content Media. The approved testimonial is attributed to 'paint2home': confirm whether this is the same brand before linking them.",
+    slug: "paint2home",
+    /* Mandatory spelling: PAINT (uppercase) + 2 + home (lowercase), one word. */
+    name: "PAINT2home",
+    logo: {
+      kind: "image",
+      src: "/media/clients/paint2home-logo.png",
+      width: 1431,
+      height: 310,
+      source: "https://paint2home.com/ (Paint2home-Logo.png from the site header, unaltered)",
+    },
+    identity: "verified",
+    website: "https://paint2home.com/",
+    industry: "Online paint store: interior and exterior paint delivered to the door",
+    industrySource: "official website",
+    note: "Official profiles linked from paint2home.com: facebook.com/Paint2Home, instagram.com/paint2home, youtube.com/@paint2home (Facebook and Instagram content could not be reviewed from this environment). The approved testimonial ('paint2home') is from this brand.",
   },
+
   {
     slug: "globe-exchange",
     name: "Globe Exchange",
@@ -101,14 +122,24 @@ export const clients: readonly Client[] = [
     note: "Official site describes handmade fine gemstone jewellery. The site header also carries a seasonal Santa logo variant; the standard logo is used here.",
   },
   {
-    slug: "everyday-christmas-club",
-    name: "Everyday Christmas Club",
-    logo: { kind: "wordmark" },
-    identity: "unverified",
-    industry: "Christmas publishing and printables",
-    industrySource: "Mota Content Media",
-    note: "No public listing found. Deliverables supplied by Mota Content Media.",
+    slug: "christmas-everyday-club",
+    /* Official name. Supplied to us as "Everyday Christmas Club"; the brand's own
+       YouTube channel, Facebook page and Amazon author page use "Christmas Everyday Club". */
+    name: "Christmas Everyday Club",
+    logo: {
+      kind: "image",
+      src: "/media/clients/christmas-everyday-club-logo.jpg",
+      width: 480,
+      height: 480,
+      shape: "square",
+      source: "Profile image of the brand's YouTube channel, youtube.com/channel/UCoZAcmdDGBgd-T6kIMBJvTg (resized only)",
+    },
+    identity: "verified",
+    industry: "Christmas books, colouring pages, printables and podcast",
+    industrySource: "public profiles",
+    note: "Christmas brand run by Jay Roberts across YouTube, a podcast, Facebook (@Christmaseveryday.club) and an Amazon author page; also a paid Christmas Everyday Colouring Club. No standalone website found, so none is linked.",
   },
+
   {
     slug: "credit360",
     name: "Credit360",

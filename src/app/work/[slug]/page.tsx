@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 
 /* Approved client testimonials, matched to projects where the organisation is confirmed. */
 const testimonials: Record<string, (typeof trust.testimonials)[number]> = {
+  "paint2home-social-media": trust.testimonials[0],
   "globe-exchange-brand-refresh": trust.testimonials[1],
 };
 
@@ -172,6 +173,27 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           </div>
         </Container>
       </Section>
+
+      {/* 3b. Campaign focus and contribution (qualitative; shown where no analytics are held) */}
+      {project.focus && (
+        <Section spacing="sm" aria-labelledby="focus-heading" className="pb-0">
+          <Container>
+            <h2 id="focus-heading" className="font-display text-h2 text-deep">
+              Campaign Focus &amp; <span className="text-accent">Contribution</span>
+            </h2>
+            <ul className="mt-stack-lg grid gap-px overflow-clip rounded-xl bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-3">
+              {project.focus.map((item, n) => (
+                <li key={item.title} className="bg-white p-card">
+                  <span className="font-display text-h3 text-gold-ink italic">{String(n + 1).padStart(2, "0")}</span>
+                  <p className="mt-2 font-display text-h4 text-deep">{item.title}</p>
+                  <p className="mt-1 text-body-sm text-slate">{item.body}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-stack-sm text-body-sm text-muted">Qualitative focus of the work. No analytics are published here.</p>
+          </Container>
+        </Section>
+      )}
 
       {/* 4. Summary */}
       <Section spacing="sm" aria-labelledby="summary-heading">

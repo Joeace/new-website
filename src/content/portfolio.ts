@@ -1,4 +1,5 @@
 import type { Photo } from "./media";
+import { paint2homeImages } from "./paint2home";
 
 /**
  * Portfolio: one presentation per client brand.
@@ -61,6 +62,8 @@ export type Project = {
   /** What the presentation on the page shows. */
   presentation: readonly string[];
   closing: string;
+  /** "Campaign Focus & Contribution": qualitative focus areas, used where no analytics are held. */
+  focus?: readonly { title: string; body: string }[];
   /** Cover image, or null for a designed typographic cover. */
   cover: Photo | null;
   /** Card and page accent, chosen to suit the industry. */
@@ -82,9 +85,6 @@ const img = (name: string, width: number, height: number, alt: string, id: strin
 export const portfolioPhotos = {
   hurcannDesk: img("hurcann-desk", 1280, 853, "A laptop, notebook and coffee on a writer's desk", "1499750310107-5fef28a66643"),
   hurcannTypewriter: img("hurcann-typewriter", 1280, 853, "A typewriter, notebook and glasses on a wooden desk", "1432821596592-e2c18b78144f"),
-  painthomeRollers: img("painthome-rollers", 1280, 1707, "Paint rollers laying down stripes of green, red, orange and blue", "1525909002-1b05e0c869d8"),
-  painthomeInterior: img("painthome-interior", 1280, 1129, "A yellow armchair against a freshly painted white wall", "1586023492125-27b2c045efd7"),
-  painthomeRollerWall: img("painthome-roller-wall", 1280, 894, "A roller painting a wall in soft blue", "1562259949-e8e7689d7828"),
   globeTradingDesk: img("globe-trading-desk", 1280, 604, "A laptop and phone showing trading charts on a dark desk", "1642790106117-e829e14a795f"),
   globeChart: img("globe-chart", 1280, 853, "A candlestick price chart on a dark screen", "1611974789855-9c2a0a7236a3"),
   willworkRing: img("willwork-ring", 1280, 853, "A diamond halo ring on a dark surface", "1605100804763-247f67b3557e"),
@@ -118,7 +118,7 @@ export const projects: readonly Project[] = [
     categories: ["content-editorial", "digital-marketing"],
     status: "reconstructed",
     background:
-      "Mota Content Media wrote blog content and editorial pieces for Hurcann, with search engine optimisation built into how each article was planned and structured.",
+      "Hurcann is a B2B and direct-to-consumer eCommerce platform for hemp-derived products. Mota Content Media wrote blog content and editorial pieces for Hurcann, with search engine optimisation built into how each article was planned and structured.",
     objective: "Produce clear, useful articles that read well and are organised so search engines can understand them.",
     knownWork: ["Blog content writing", "SEO optimisation", "Editorial content"],
     presentation: [
@@ -133,27 +133,50 @@ export const projects: readonly Project[] = [
     featured: true,
   },
   {
-    slug: "painthome-colour-campaigns",
-    client: "painthome",
-    title: "Paint Colour Campaigns & Digital Promotional Content",
-    summary: "Promotional campaigns built around five paint colours, from Caliente to November Skies.",
-    categories: ["social-media", "branding-design"],
+    slug: "paint2home-social-media",
+    client: "paint2home",
+    title: "Social Media Marketing & Community Engagement Campaign",
+    summary:
+      "Supporting PAINT2home's digital presence through consistent social media content, promotional campaigns and audience engagement.",
+    categories: ["social-media", "digital-marketing"],
     status: "reconstructed",
     background:
-      "Mota Content Media created promotional content and creative campaigns for PAINTHome, each built around a named paint colour: Caliente, Blacktop, Buttered Yam, October Mist and November Skies.",
-    objective: "Give each colour its own personality and make it easy to imagine on a wall at home.",
-    knownWork: ["Promotional content", "Creative campaigns for paint colours", "Colour-focused promotional visuals"],
+      "PAINT2home is an online paint store: customers pick a colour and premium paint is delivered to their door. Mota Content Media supported PAINT2home's digital presence through consistent social media content, promotional campaigns and audience engagement. The work focused on showcasing the brand's paint range, keeping its audience informed, encouraging interest in its products and maintaining an active social media presence.",
+    objective:
+      "Keep the brand visible, make the variety of colours and products easy to see, and give followers reasons to explore the range, through both content production and ongoing social media management.",
+    knownWork: [
+      "Social media content creation",
+      "Regular scheduling and publishing of posts",
+      "Promotional posts for paint colours and products",
+      "Campaign content around selected colours",
+      "Communicating the range of products and colours",
+      "Engaging existing followers and new fans",
+      "Encouraging product discovery",
+      "Maintaining an active, consistent presence",
+      "Social media marketing and audience development",
+    ],
     presentation: [
-      "A campaign colour system for the five colours",
-      "Social media creatives for individual colours",
-      "Room-setting and product presentation examples",
+      "A campaign overview",
+      "Reconstructed colour posts for eight PAINT2home colours, using the brand's own product imagery",
+      "Promotional examples using the codes BUTTEREDYAM2 and NOVSKY",
+      "An illustration of the regular publishing rhythm",
+      "The community management approach",
     ],
     closing:
-      "Colour-led creative that turns a paint chart into a set of moods, with every campaign anchored to one named shade.",
-    cover: p.painthomeRollers,
-    theme: { background: "#fbf3e8", accent: "#b5321e", ink: "dark" },
+      "Content production and community management working together: a steady stream of colour-led posts and promotions, published consistently and supported by ongoing conversation with followers, so that people kept discovering how many colours PAINT2home offers.",
+    focus: [
+      { title: "Consistent brand visibility", body: "Regular publishing kept PAINT2home present in followers' feeds." },
+      { title: "Product and colour awareness", body: "Colour-by-colour content showed the breadth of the range." },
+      { title: "Regular audience communication", body: "Followers were kept informed about colours, products and promotions." },
+      { title: "Community engagement", body: "Existing followers and new fans were engaged in conversation." },
+      { title: "Encouraging product discovery", body: "Posts invited people to explore colours and products on the store." },
+      { title: "An active social media presence", body: "Ongoing management kept the brand's channels active and current." },
+    ],
+    cover: paint2homeImages.calienteRoom,
+    theme: { background: "#fbf1f3", accent: "#d21e4a", ink: "dark" },
     featured: true,
   },
+
   {
     slug: "globe-exchange-brand-refresh",
     client: "globe-exchange",
@@ -198,14 +221,14 @@ export const projects: readonly Project[] = [
     featured: true,
   },
   {
-    slug: "everyday-christmas-club-publishing",
-    client: "everyday-christmas-club",
+    slug: "christmas-everyday-club-publishing",
+    client: "christmas-everyday-club",
     title: "Christmas Publishing, Creative Content & Promotional Campaigns",
     summary: "Christmas books, printables, colouring pages and promotional videos, wrapped in one festive brand.",
     categories: ["content-editorial", "video-production", "branding-design"],
     status: "reconstructed",
     background:
-      "Mota Content Media produced Christmas publishing and promotional creative for Everyday Christmas Club, spanning books, printable products, colouring pages, book promotional videos and Christmas-themed marketing visuals.",
+      "Mota Content Media produced Christmas publishing and promotional creative for Christmas Everyday Club, spanning books, printable products, colouring pages, book promotional videos and Christmas-themed marketing visuals.",
     objective: "Bring a family of festive products together under one warm, recognisable look.",
     knownWork: ["Christmas books", "Printable products", "Colouring pages", "Book promotional videos", "Christmas-themed marketing visuals"],
     presentation: [

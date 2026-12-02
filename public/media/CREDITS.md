@@ -39,9 +39,6 @@ these are not photographs of the clients' products, premises or people.
 | --- | --- |
 | portfolio/hurcann-desk-* | 1499750310107-5fef28a66643 |
 | portfolio/hurcann-typewriter-* | 1432821596592-e2c18b78144f |
-| portfolio/painthome-rollers-* | 1525909002-1b05e0c869d8 |
-| portfolio/painthome-interior-* | 1586023492125-27b2c045efd7 |
-| portfolio/painthome-roller-wall-* | 1562259949-e8e7689d7828 |
 | portfolio/globe-trading-desk-* | 1642790106117-e829e14a795f |
 | portfolio/globe-chart-* | 1611974789855-9c2a0a7236a3 |
 | portfolio/willwork-ring-* | 1605100804763-247f67b3557e |
@@ -89,3 +86,15 @@ logo are shown as a typographic wordmark of their name (see
 | --- | --- | --- | --- |
 | clients/globe-logo.svg | Globe Exchange | Header logo SVG on https://globe.exchange/ (globedx.com redirects there) | 30 Nov 2026 |
 | clients/willwork-jewelry-logo-white.png | Willwork Jewelry | https://willworkjewelry.com/cdn/shop/files/logo_white_1.png (site header), trimmed and resized only; shown on the brand's own green #789E83 | 30 Nov 2026 |
+| clients/paint2home-logo.png | PAINT2home | https://paint2home.com/cdn/shop/files/Paint2home-Logo.png (site header), unaltered | 2 Dec 2026 |
+| clients/hurcann-logo.png | Hurcann | https://hurcann.com/cdn/shop/files/Hurcann_Finals-03.png (site header), transparent margin trimmed only | 2 Dec 2026 |
+| clients/christmas-everyday-club-logo.jpg | Christmas Everyday Club | Profile image of the brand's YouTube channel (youtube.com/channel/UCoZAcmdDGBgd-T6kIMBJvTg), resized only | 2 Dec 2026 |
+
+## PAINT2home product imagery (client's own assets)
+
+`clients/paint2home/*.webp`: room-setting and brush images for Caliente,
+October Mist, Blacktop, Buttered Yam, Sage Tint, Pale Cherry Blossom,
+Amber Waves and November Skies, from the colour product pages on
+https://paint2home.com/products/<colour> (resized and converted to WebP only).
+Used to reconstruct the social media posts in the PAINT2home case study.
+

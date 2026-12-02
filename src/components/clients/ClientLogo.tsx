@@ -20,6 +20,7 @@ type ClientLogoProps = {
  */
 export function ClientLogo({ client, variant = "tile", tone = "light", className }: ClientLogoProps) {
   const { logo, name } = client;
+  const square = logo.kind === "image" && logo.shape === "square";
 
   const mark =
     logo.kind === "image" ? (
@@ -31,7 +32,12 @@ export function ClientLogo({ client, variant = "tile", tone = "light", className
         alt={`${name} logo`}
         loading="lazy"
         decoding="async"
-        className={cn("h-auto w-auto object-contain", variant === "tile" ? "max-h-9 max-w-[72%] md:max-h-10" : "max-h-8 max-w-full")}
+        className={cn(
+          "h-auto w-auto object-contain",
+          square ? "max-w-full" : variant === "tile" ? "max-h-9 max-w-[72%] md:max-h-10" : "max-h-8 max-w-full",
+        )}
+        /* Square marks (round badges) need more height to read at the same weight as wordmarks. */
+        style={square ? { height: variant === "tile" ? "4.75rem" : "2.75rem", maxHeight: "none" } : undefined}
       />
     ) : (
       <span

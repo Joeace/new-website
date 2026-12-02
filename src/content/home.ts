@@ -215,7 +215,7 @@ export const trust = {
     {
       quote:
         "Mota Content Media helped with managing our social media and still currently do and we have witnessed a massive growth in our reach and engagement.",
-      organisation: "paint2home",
+      organisation: "PAINT2home",
       context: "Social media management client",
     },
     {

@@ -63,9 +63,10 @@ export function ProjectTile({
       </div>
 
       <div className="flex flex-1 flex-col pt-5">
-        <p className={cn("text-label uppercase", dark ? "text-gold" : "text-gold-ink")}>
-          {client.name}
-          {project.categories.length > 0 && <span className={dark ? "text-white/50" : "text-muted"}> · {categoryLabel(project.categories[0])}</span>}
+        <p className={cn("text-label", dark ? "text-gold" : "text-gold-ink")}>
+          {/* Brand names keep their own capitalisation (e.g. PAINT2home); only the category is uppercased. */}
+          <span className="font-semibold tracking-[0.04em]">{client.name}</span>
+          {project.categories.length > 0 && <span className={cn("uppercase", dark ? "text-white/50" : "text-muted")}> · {categoryLabel(project.categories[0])}</span>}
         </p>
         <Heading className={cn("mt-2 font-display text-h3 text-pretty transition-colors duration-(--duration-base)", dark ? "text-white group-hover:text-champagne" : "text-deep group-hover:text-interactive")}>
           <Link href={workHref(project.slug)} className="stretched-link outline-none">

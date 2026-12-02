@@ -1,10 +1,11 @@
-import { Bookmark, Heart, MessageCircle, Play, Search, Send, ShieldCheck } from "lucide-react";
+import { Play, Search, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { ClientLogo } from "@/components/clients/ClientLogo";
 import { Photo } from "@/components/media/Photo";
 import { getClient } from "@/content/clients";
 import { portfolioPhotos as p } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
+import { Paint2homeShowcase } from "./Paint2homeShowcase";
 
 /*
  * The visual presentation for each project page: mockups of the kind of
@@ -97,67 +98,6 @@ function Hurcann() {
 }
 
 /* ------------------------------------------------------------------ */
-
-const paintColours = [
-  { name: "Caliente", hex: "#b5321e", mood: "Warm, bold and full of energy." },
-  { name: "Blacktop", hex: "#2b2b2c", mood: "Deep, dramatic and grounded." },
-  { name: "Buttered Yam", hex: "#e0a04a", mood: "Soft, golden and welcoming." },
-  { name: "October Mist", hex: "#b7b6a1", mood: "Calm, muted and earthy." },
-  { name: "November Skies", hex: "#8e9aa6", mood: "Cool, quiet and airy." },
-];
-
-function PaintHome() {
-  return (
-    <div className="grid gap-layout">
-      <Piece caption="Campaign colour system: one creative per named colour (swatches are approximations for presentation)">
-        <div className="grid grid-cols-2 bg-white sm:grid-cols-5">
-          {paintColours.map((c) => {
-            const light = c.name === "Buttered Yam" || c.name === "October Mist";
-            return (
-              <div key={c.name} className={cn("flex aspect-[3/4] flex-col justify-end p-4", c.name === "November Skies" && "max-sm:col-span-2 max-sm:aspect-[3/2]")} style={{ backgroundColor: c.hex, color: light ? "#29251f" : "#ffffff" }}>
-                <span className="text-[0.625rem] tracking-[0.2em] uppercase opacity-80">PAINTHome</span>
-                <span className="mt-1 font-display text-h4 italic">{c.name}</span>
-                <span className="mt-1 text-[0.75rem] leading-snug opacity-85">{c.mood}</span>
-              </div>
-            );
-          })}
-        </div>
-      </Piece>
-      <div className="grid gap-layout md:grid-cols-3">
-        <Piece caption="Social creative: Caliente (sample copy)">
-          <div className="bg-white">
-            <div className="flex items-center gap-2 px-3 py-2.5">
-              <span className="size-6 rounded-pill bg-[#b5321e]" />
-              <span className="text-[0.75rem] font-semibold text-ink">PAINTHome</span>
-            </div>
-            <div className="relative grid aspect-square place-items-center overflow-hidden bg-[#b5321e]">
-              <Photo photo={p.painthomeInterior} sizes="33vw" className="absolute inset-0 size-full opacity-35 mix-blend-multiply" />
-              <p className="relative px-6 text-center font-display text-h2 text-white italic">Turn up the heat.</p>
-              <span className="absolute bottom-3 left-3 rounded-pill bg-white px-2.5 py-1 text-[0.6875rem] font-semibold text-[#b5321e]">Caliente</span>
-            </div>
-            <div className="flex items-center gap-3 px-3 py-2.5 text-ink">
-              <Heart className="size-4" />
-              <MessageCircle className="size-4" />
-              <Send className="size-4" />
-              <Bookmark className="ml-auto size-4" />
-            </div>
-          </div>
-        </Piece>
-        <Piece caption="Social creative: November Skies (sample copy)">
-          <div className="relative flex aspect-[4/5] h-full flex-col justify-between bg-[#8e9aa6] p-5 text-white">
-            <span className="text-[0.625rem] tracking-[0.2em] uppercase">New season colour</span>
-            <div>
-              <p className="font-display text-h2 leading-tight italic">November Skies</p>
-              <p className="mt-2 text-body-sm text-white/90">A quiet blue-grey for calm, airy rooms.</p>
-            </div>
-            <span className="self-start rounded-pill bg-white/90 px-3 py-1 text-[0.75rem] font-semibold text-[#4d5966]">Discover the colour</span>
-          </div>
-        </Piece>
-        <PhotoPiece photo={p.painthomeRollerWall} caption="Product presentation: colour in application" ratio="aspect-[4/5] md:aspect-auto" />
-      </div>
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 
@@ -297,8 +237,8 @@ function ChristmasClub() {
                 style={{ backgroundColor: b.bg }}
               >
                 <span className="absolute inset-y-0 left-0 w-2 bg-black/25" />
-                <span className="text-[0.5625rem] tracking-[0.2em] uppercase md:text-[0.6875rem]" style={{ color: b.accent }}>
-                  Everyday Christmas Club
+                <span className="text-[0.5625rem] tracking-[0.06em] md:text-[0.6875rem]" style={{ color: b.accent }}>
+                  Christmas Everyday Club
                 </span>
                 <span className="font-display text-body leading-tight text-white italic md:text-h3">{b.label}</span>
                 <span className="text-[0.5625rem] text-white/70 md:text-[0.75rem]">{b.sub}</span>
@@ -348,7 +288,7 @@ function Credit360() {
       <PhotoPiece photo={p.credit360Paperwork} caption="Supporting photography (illustrative)" className="lg:col-span-7" ratio="aspect-[16/10]" />
       <Piece caption="Content layout (illustrative; no services or claims are shown)" className="lg:col-span-5">
         <div className="flex h-full flex-col justify-center bg-white p-card">
-          <p className="text-label text-gold-ink uppercase">Credit360</p>
+          <p className="text-label text-gold-ink">Credit360</p>
           <div className="mt-3 h-6 w-4/5 rounded-md bg-deep/90" />
           <div className="mt-4 space-y-2">{lines([100, 94, 86, 60])}</div>
           <div className="mt-5 grid grid-cols-3 gap-2">
@@ -382,7 +322,7 @@ function ToDo() {
                 <p className="font-display text-h4 text-ink">{s.title}</p>
                 <p className="mt-1.5 text-body-sm text-slate">{s.body}</p>
               </div>
-              <span className="text-[0.6875rem] tracking-[0.16em] text-[#2f6b3a] uppercase">ToDo Pest Control</span>
+              <span className="text-[0.6875rem] tracking-[0.06em] text-[#2f6b3a]">ToDo Pest Control</span>
             </div>
           ))}
         </div>
@@ -421,7 +361,7 @@ function TrendsDress() {
             </div>
             <div className="flex items-end justify-between p-5">
               <p className="font-display text-h3 leading-none text-ink italic">The edit</p>
-              <span className="text-[0.6875rem] tracking-[0.2em] text-[#0f766e] uppercase">TrendsDress</span>
+              <span className="text-[0.6875rem] tracking-[0.06em] text-[#0f766e]">TrendsDress</span>
             </div>
           </div>
         </div>
@@ -469,7 +409,7 @@ function DidiWear() {
           <div className="relative aspect-[4/5] h-full">
             <Photo photo={p.didiwearKnits} sizes="30vw" className="absolute inset-0 size-full" />
             <div className="absolute inset-x-4 bottom-4 rounded-lg bg-white/92 p-4">
-              <p className="text-[0.625rem] tracking-[0.2em] text-[#9a5b3c] uppercase">Didi Wear</p>
+              <p className="text-[0.625rem] tracking-[0.06em] text-[#9a5b3c]">Didi Wear</p>
               <p className="mt-1 font-display text-h4 text-ink italic">Everyday pieces, made to layer</p>
             </div>
           </div>
@@ -509,7 +449,7 @@ function WeAreGwadar() {
       <PhotoPiece photo={p.gwadarMap} caption="Supporting imagery (illustrative)" className="lg:col-span-7" ratio="aspect-[16/10]" />
       <Piece caption="Editorial layout (illustrative; no organisational claims shown)" className="lg:col-span-5">
         <div className="flex h-full flex-col justify-center bg-[#efe8da] p-card">
-          <p className="text-label text-[#1f5f7a] uppercase">WeAreGwadar</p>
+          <p className="text-label text-[#1f5f7a]">WeAreGwadar</p>
           <p className="mt-3 font-display text-h2 leading-tight text-ink italic">Stories, told with care</p>
           <div className="mt-4 space-y-2">{lines([100, 92, 96, 64], "bg-[#d9ceb7]")}</div>
         </div>
@@ -528,7 +468,7 @@ function Habanero() {
           <Photo photo={p.habaneroArcade} sizes="100vw" className="absolute inset-0 size-full opacity-60" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,#120b1f_10%,rgb(18_11_31/0.3))]" />
           <div className="absolute inset-y-0 left-0 flex max-w-[60%] flex-col justify-center p-6 md:p-12">
-            <p className="text-[0.6875rem] tracking-[0.24em] text-[#ff5a3c] uppercase">Habanero Games</p>
+            <p className="text-[0.6875rem] tracking-[0.06em] text-[#ff5a3c]">Habanero Games</p>
             <p className="mt-2 font-display text-[clamp(1.75rem,1rem+3vw,3.5rem)] leading-none text-white italic">Bring the heat</p>
             <span className="mt-5 self-start rounded-pill bg-[#ff5a3c] px-4 py-2 text-[0.75rem] font-bold text-white">Discover more</span>
           </div>
@@ -545,7 +485,7 @@ function Habanero() {
               {i === 1 && <Photo photo={p.habaneroKeyboard} sizes="33vw" className="absolute inset-0 size-full opacity-50" />}
               <div className="absolute inset-0" style={{ background: `radial-gradient(60% 60% at 50% 40%, ${s.c}55, transparent 70%)` }} />
               <p className="relative px-6 text-center font-display text-h2 leading-tight text-white italic">{s.t}</p>
-              <span className="absolute bottom-4 text-[0.625rem] tracking-[0.24em] uppercase" style={{ color: s.c }}>
+              <span className="absolute bottom-4 text-[0.625rem] tracking-[0.06em]" style={{ color: s.c }}>
                 Habanero Games
               </span>
             </div>
@@ -558,10 +498,10 @@ function Habanero() {
 
 const showcases: Record<string, () => ReactNode> = {
   "hurcann-seo-blog-content": Hurcann,
-  "painthome-colour-campaigns": PaintHome,
+  "paint2home-social-media": Paint2homeShowcase,
   "globe-exchange-brand-refresh": Globe,
   "willwork-jewelry-product-storytelling": Willwork,
-  "everyday-christmas-club-publishing": ChristmasClub,
+  "christmas-everyday-club-publishing": ChristmasClub,
   credit360: Credit360,
   "todo-pest-control": ToDo,
   trendsdress: TrendsDress,

@@ -170,6 +170,8 @@ All media is temporary, local and replaceable: see `src/content/media.ts` and `p
 
 Always use the full brand name, Mota Content Media; never shorten it to "Mota".
 
+Client names are spelled exactly as the brand does, and never uppercased by CSS: **PAINT2home** (PAINT uppercase, 2, home lowercase, one word), Christmas Everyday Club, WeAreGwadar, TrendsDress, Credit360.
+
 Testimonials (Trust & Partnership section) are supplied and approved by Mota Content Media: keep the clients' wording, attribute by organisation only unless a named person has agreed, and show no more than two on the homepage.
 
 Client brands (`content/clients.ts`): show an official logo only when copied unaltered from the brand's own website, and record its source; otherwise show the exact name as a typographic wordmark. List a website or industry only when verified. Never imply endorsement.
