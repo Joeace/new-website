@@ -184,11 +184,7 @@ Never add invented testimonials, statistics, clients, awards or credentials, and
 
 The form at `/contact/` (`src/components/contact/EnquiryForm.tsx`, copy and settings in `src/content/enquiry.ts`) submits from the visitor's browser to [Web3Forms](https://web3forms.com/) (`https://api.web3forms.com/submit`). Visitors stay on the page; a success message appears only when Web3Forms confirms delivery.
 
-To connect it:
+Configuration: the Web3Forms access key (public by design) is set in `src/content/enquiry.ts`; `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in `.env.local` overrides it locally. Notifications go to the recipient set for the form in the Web3Forms dashboard; it should be `info@motacontentmedia.com` (form Settings).
 
-1. Go to https://web3forms.com/, choose **Create Access Key**, enter `info@motacontentmedia.com` and submit. The access key arrives in that inbox. Notifications are delivered to the email address the key was created with.
-2. In Cloudflare Pages: **Workers & Pages → new-website → Settings → Environment variables**, add `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` with the key for **Production** (and Preview, if wanted), then redeploy (it is read at build time).
-3. For local development, copy `.env.example` to `.env.local` and paste the key there.
-
-Until a key is set, the form shows a notice with the email address and phone number and never reports a successful submission. Web3Forms access keys are public by design, but the key is kept out of the repository so it can be changed without a code edit. The free plan allows 250 submissions a month and only accepts browser (client-side) submissions.
+Without a key, the form shows a notice with the email address and phone number and never reports a successful submission. The free plan allows 250 submissions a month and only accepts browser (client-side) submissions.
 

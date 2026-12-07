@@ -6,17 +6,18 @@
  * address the access key was created with, which must be
  * info@motacontentmedia.com.
  *
- * The access key is read at build time from NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
- * (set it in Cloudflare Pages > Settings > Environment variables, and in a
- * local .env.local file for development). Web3Forms access keys are public
- * by design, but the key is kept out of the repository so it can be changed
- * without a code edit. Without a key the form tells visitors it is not yet
- * connected and never shows a success message.
+ * Access key: Web3Forms access keys are PUBLIC by design ("This is a public
+ * key. You can safely use it in client side code."), so the site's key is
+ * kept here, with the owner's approval. Cloudflare Pages does not apply
+ * dashboard environment variables to this wrangler.toml-configured project.
+ * NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY, if set (e.g. in .env.local), overrides it.
+ * Without any key the form tells visitors it is not yet connected and never
+ * shows a success message.
  */
 
 export const enquiryConfig = {
   endpoint: "https://api.web3forms.com/submit",
-  accessKey: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "",
+  accessKey: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "13e05a5e-017c-4cb4-b960-03059d19a4b1",
   recipient: "info@motacontentmedia.com",
   subject: "New Project Enquiry — Mota Content Media",
   fromName: "Mota Content Media Website",
