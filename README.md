@@ -33,6 +33,10 @@ npm run dev        # http://localhost:3000
 | `npm run typecheck` | Route types plus TypeScript |
 | `npm run check` | Lint, type-check and build: run before pushing |
 
+## Also in this repository
+
+[`x32-studio/`](x32-studio/README.md) is a separate browser app, a virtual X32 mixing console and trainer. It has its own dependencies and is not part of the website build.
+
 ## Deployment (Cloudflare)
 
 `main` is the only branch. Every push to it triggers a Cloudflare Pages production build.
